@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: obs_mysql_db
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=656565
+      - MYSQL_DATABASE=obs_db
+      - MYSQL_USER=obs_user
+      - MYSQL_PASSWORD=616161
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./mysql_data:/var/lib/mysql

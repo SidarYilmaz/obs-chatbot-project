@@ -1,0 +1,6 @@
+credentials.json
+mysql_data/
+*.exe
+*.bak
+.DS_Store
+Thumbs.db

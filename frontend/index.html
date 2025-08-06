@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OBS Asistanı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .chat-messages::-webkit-scrollbar {
+        width: 6px;
+      }
+      .chat-messages::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      .chat-messages::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 3px;
+      }
+      .chat-messages::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-100">
+    <div class="flex h-screen">
+      
+      <aside
+        class="hidden md:flex w-72 bg-white flex-col border-r border-slate-200"
+      >
+        <div class="p-6 border-b border-slate-200">
+          <h1 class="text-2xl font-bold text-blue-600">OBS Asistanı</h1>
+        </div>
+        <div class="p-6">
+          <h2 class="text-sm font-semibold text-slate-500 mb-4">
+            ÖĞRENCİ BİLGİLERİ
+          </h2>
+          <div class="flex items-center space-x-3">
+            <div
+              class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center"
+            >
+              <span class="text-xl font-bold text-blue-600">AV</span>
+            </div>
+            <div>
+              <p class="font-bold text-slate-800">Ali Veli</p>
+              <p class="text-sm text-slate-500">191213050</p>
+            </div>
+          </div>
+        </div>
+        <nav class="flex-1 px-6 space-y-2">
+          <h2 class="text-sm font-semibold text-slate-500 mb-2">
+            HIZLI EYLEMLER
+          </h2>
+          <a
+            href="#"
+            data-query="Borcumu sorgula"
+            class="quick-action-btn flex items-center space-x-3 px-4 py-2.5 text-slate-600 rounded-lg hover:bg-slate-100 hover:text-blue-600 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path
+                d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+              ></path>
+            </svg>
+            <span>Borcumu Sorgula</span>
+          </a>
+          <a
+            href="#"
+            data-query="Notlarımı göster"
+            class="quick-action-btn flex items-center space-x-3 px-4 py-2.5 text-slate-600 rounded-lg hover:bg-slate-100 hover:text-blue-600 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              ></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Notlarımı Göster</span>
+          </a>
+          <a
+            href="#"
+            data-query="Sınav sonuçlarımı göster"
+            class="quick-action-btn flex items-center space-x-3 px-4 py-2.5 text-slate-600 rounded-lg hover:bg-slate-100 hover:text-blue-600 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              ></polygon>
+            </svg>
+            <span>Sınav Sonuçları</span>
+          </a>
+          <a
+            href="#"
+            data-query="Danışmanım kim?"
+            class="quick-action-btn flex items-center space-x-3 px-4 py-2.5 text-slate-600 rounded-lg hover:bg-slate-100 hover:text-blue-600 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Danışmanım Kim?</span>
+          </a>
+        </nav>
+        <div class="p-6 mt-auto">
+          <button
+            id="logout-button"
+            class="w-full text-left flex items-center space-x-3 px-4 py-2.5 text-slate-600 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Çıkış Yap</span>
+          </button>
+        </div>
+      </aside>
+
+      
+      <main class="flex-1 flex flex-col h-screen">
+        
+        <header
+          class="md:hidden bg-white text-slate-800 p-4 border-b border-slate-200 flex justify-between items-center"
+        >
+          <h1 class="text-xl font-bold text-center">OBS Asistanı</h1>
+          <button
+            id="logout-button-mobile"
+            class="p-2 text-slate-600 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </header>
+
+      
+        <div
+          id="chat-messages"
+          class="flex-1 p-6 overflow-y-auto chat-messages"
+        >
+  
+        </div>
+
+  
+        <footer class="bg-white p-4 border-t border-slate-200">
+          <div class="flex items-center bg-slate-100 rounded-full px-2">
+            <input
+              type="text"
+              id="user-input"
+              placeholder="Mesajınızı yazın..."
+              class="flex-1 p-3 bg-transparent focus:outline-none text-slate-700"
+            />
+            <button
+              id="send-button"
+              class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 focus:outline-none transition-colors flex-shrink-0"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const authToken = localStorage.getItem("authToken");
+      if (!authToken) {
+     
+        window.location.href = "http://localhost:8081/login";
+      }
+
+      const chatMessages = document.getElementById("chat-messages");
+      const userInput = document.getElementById("user-input");
+      const sendButton = document.getElementById("send-button");
+      const quickActionButtons = document.querySelectorAll(".quick-action-btn");
+      const logoutButton = document.getElementById("logout-button");
+      const logoutButtonMobile = document.getElementById(
+        "logout-button-mobile"
+      );
+
+      const addMessage = (text, sender) => {
+        const messageWrapper = document.createElement("div");
+        messageWrapper.classList.add(
+          "flex",
+          "mb-6",
+          sender === "user" ? "justify-end" : "justify-start"
+        );
+
+        const messageContainer = document.createElement("div");
+        messageContainer.classList.add(
+          "flex",
+          "flex-col",
+          sender === "user" ? "items-end" : "items-start",
+          "max-w-lg"
+        );
+
+        if (sender === "bot") {
+          const botName = document.createElement("span");
+          botName.classList.add(
+            "text-sm",
+            "text-slate-600",
+            "font-semibold",
+            "mb-1.5"
+          );
+          botName.textContent = "OBS ASİSTANI";
+          messageContainer.appendChild(botName);
+        }
+
+        const messageBubble = document.createElement("div");
+        messageBubble.classList.add(
+          "rounded-2xl",
+          "py-2.5",
+          "px-4",
+          "inline-block"
+        );
+
+        if (sender === "user") {
+          messageBubble.classList.add(
+            "bg-blue-600",
+            "text-white",
+            "rounded-br-none"
+          );
+        } else {
+          messageBubble.classList.add(
+            "bg-white",
+            "text-slate-800",
+            "rounded-bl-none",
+            "border",
+            "border-slate-200"
+          );
+        }
+
+        messageBubble.innerHTML = text;
+        messageContainer.appendChild(messageBubble);
+
+        const timestamp = document.createElement("span");
+        timestamp.classList.add("text-xs", "text-slate-400", "mt-1.5");
+        timestamp.textContent = new Date().toLocaleTimeString("tr-TR", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        messageContainer.appendChild(timestamp);
+
+        messageWrapper.appendChild(messageContainer);
+        chatMessages.appendChild(messageWrapper);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return messageContainer;
+      };
+
+      window.onload = () => {
+        addMessage(
+          "Merhaba! Ben OBS Asistanı. Sana nasıl yardımcı olabilirim? Yandaki menüden hızlı eylemleri kullanabilir veya sorunu doğrudan yazabilirsin.",
+          "bot"
+        );
+      };
+
+      const processBotResponse = async (userMessage) => {
+        const thinkingBubbleContainer = addMessage("...", "bot");
+        try {
+          const response = await fetch("/api/query", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${authToken}`,
+            },
+            body: JSON.stringify({ message: userMessage }),
+          });
+
+          if (response.status === 401) {
+            logout();
+            return;
+          }
+
+          const botHTMLResponse = await response.text();
+          thinkingBubbleContainer.querySelector(".rounded-2xl").innerHTML =
+            botHTMLResponse;
+        } catch (error) {
+          console.error("API Hatası:", error);
+          thinkingBubbleContainer.querySelector(".rounded-2xl").innerHTML =
+            "API sunucusuna bağlanırken bir hata oluştu.";
+        }
+      };
+
+      const sendMessage = (messageText) => {
+        if (typeof messageText !== "string" || messageText.trim() === "")
+          return;
+        addMessage(messageText, "user");
+        processBotResponse(messageText);
+      };
+
+      const handleUserInput = () => {
+        const messageText = userInput.value.trim();
+        if (messageText) {
+          sendMessage(messageText);
+          userInput.value = "";
+        }
+      };
+
+      const logout = () => {
+        localStorage.removeItem("authToken");
+       
+        window.location.href = "http://localhost:8081/login";
+      };
+
+      logoutButton.addEventListener("click", logout);
+      logoutButtonMobile.addEventListener("click", logout);
+      sendButton.addEventListener("click", handleUserInput);
+      userInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          handleUserInput();
+        }
+      });
+
+      quickActionButtons.forEach((button) => {
+        button.addEventListener("click", (e) => {
+          e.preventDefault();
+          const query = e.currentTarget.getAttribute("data-query");
+          sendMessage(query);
+        });
+      });
+    </script>
+  </body>
+</html>
